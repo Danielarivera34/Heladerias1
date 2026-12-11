@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Copo Nieve | Heladería</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #FFF9EF;
+            color: #74133F;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background-color: #F7EBDD;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo {
+            width: 310px;
+            max-width: 90%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* PRESENTACIÓN PRINCIPAL */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+
+            background: linear-gradient(
+                135deg,
+                #B4EDE4,
+                #FFF9EF,
+                #F4C7CE
+            );
+        }
+
+        .presentacion {
+            max-width: 850px;
+            padding: 55px 40px;
+            background-color: #FFF9EF;
+            border: 5px solid #B4EDE4;
+            border-radius: 35px;
+
+            box-shadow: 0 10px 30px
+            rgba(116, 19, 63, 0.12);
+        }
+
+        .presentacion h2 {
+            font-size: 48px;
+            color: #851443;
+            margin-bottom: 15px;
+        }
+
+        .presentacion h3 {
+            font-size: 22px;
+            color: #BF2866;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .presentacion p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #72545C;
+            margin-bottom: 18px;
+        }
+
+        .decoracion {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .frase {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            border-radius: 30px;
+
+            background-color: #B4EDE4;
+            color: #74133F;
+
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        /* SECCIÓN INFERIOR */
+
+        .detalle {
+            background-color: #F4C7CE;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .detalle h3 {
+            color: #74133F;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .detalle p {
+            color: #74133F;
+            font-size: 15px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background-color: #74133F;
+            color: #FFF9EF;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .logo {
+                width: 250px;
+            }
+
+            .presentacion {
+                padding: 40px 20px;
+            }
+
+            .presentacion h2 {
+                font-size: 35px;
+            }
+
+            .presentacion h3 {
+                font-size: 18px;
+            }
+
+            .presentacion p {
+                font-size: 15px;
+            }
+
+            .hero {
+                padding: 35px 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOGO -->
+
+    <header>
+
+        <img src="img/logo.png"
+             alt="Logo de Copo Nieve"
+             class="logo">
+
+    </header>
+
+
+    <!-- BIENVENIDA -->
+
+    <section class="hero">
+
+        <div class="presentacion">
+
+            <div class="decoracion">
+                🍦 ❄️ 🍧
+            </div>
+
+            <h2>¡Bienvenidos!</h2>
+
+            <h3>Un mundo lleno de frescura y dulzura</h3>
+
+            <p>
+                ¡Te damos la bienvenida a <b>Copo Nieve</b>!
+
+                Un lugar donde los pequeños momentos se
+                convierten en grandes recuerdos y cada
+                experiencia tiene un toque especial.
+            </p>
+
+            <p>
+                Queremos compartir contigo un espacio
+                lleno de alegría, colores y sabores.
+                Porque creemos que siempre existe una
+                buena razón para disfrutar algo dulce.
+            </p>
+
+            <div class="frase">
+                "La felicidad también se sirve fría."
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENSAJE FINAL -->
+
+    <section class="detalle">
+
+        <h3>♡ Endulza tu momento ♡</h3>
+
+        <p>
+            Gracias por formar parte de nuestro pequeño
+            mundo de dulzura.
+        </p>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <a href="menu.html">
+    <button>Ver nuestro menú 🍦</button>
+</a>        
+
+        © 2026 Copo Nieve | Heladería ♡
+
+    </footer>
+
+</body>
+</html>

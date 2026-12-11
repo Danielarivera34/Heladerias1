@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copo Nieve | Menú</title>
+
+<style>
+:root {
+    --vino: #74133D;
+    --rosa: #E8B8C9;
+    --crema: #F5EDE3;
+    --verde: #A9BFAE;
+    --lavanda: #DCC7E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: var(--crema);
+    color: #59364B;
+}
+
+header {
+    background: var(--lavanda);
+    text-align: center;
+    padding: 25px;
+    border-bottom: 5px solid var(--rosa);
+}
+
+.logo {
+    width: 230px;
+    max-width: 90%;
+}
+
+header p {
+    color: var(--vino);
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+nav {
+    background: var(--vino);
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    color: var(--rosa);
+}
+
+.hero {
+    background: var(--rosa);
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h1 {
+    color: var(--vino);
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--vino);
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.description {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    border: 3px solid transparent;
+    box-shadow: 0 4px 12px #00000010;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card.selected {
+    border-color: var(--vino);
+    background: #FFF7FA;
+}
+
+.emoji {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    color: var(--vino);
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--vino);
+    margin-top: 8px;
+}
+
+.section {
+    margin-top: 45px;
+    padding: 28px;
+    border-radius: 22px;
+}
+
+.sizes {
+    background: var(--lavanda);
+}
+
+.bases {
+    background: var(--verde);
+}
+
+.toppings {
+    background: var(--rosa);
+}
+
+.topping-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.topping-card input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--vino);
+}
+
+.topping-card strong {
+    margin-left: auto;
+    color: var(--vino);
+    white-space: nowrap;
+}
+
+.preview {
+    background: white;
+    border: 3px dashed var(--lavanda);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 45px;
+}
+
+.preview h2 {
+    color: var(--vino);
+    margin-bottom: 18px;
+}
+
+.preview p {
+    margin: 10px;
+    line-height: 1.5;
+}
+
+.total-preview {
+    color: var(--vino);
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+button {
+    border: none;
+    background: var(--vino);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #A52B61;
+    transform: scale(1.03);
+}
+
+.add-button {
+    font-size: 16px;
+    padding: 15px 35px;
+}
+
+.cart {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    margin-top: 45px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.cart h2 {
+    color: var(--vino);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 5px;
+    border-bottom: 1px solid #E8DDE2;
+}
+
+.cart-item small {
+    display: block;
+    line-height: 1.7;
+    color: #806D78;
+}
+
+.remove-button {
+    background: #B64A70;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.cart-total {
+    text-align: center;
+    color: var(--vino);
+    font-size: 30px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+.clear-button {
+    display: block;
+    margin: auto;
+    background: var(--verde);
+    color: #374D3F;
+}
+
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    text-decoration: none;
+    background: var(--lavanda);
+    color: var(--vino);
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 55px;
+    background: var(--vino);
+    color: white;
+    text-align: center;
+    padding: 28px;
+    line-height: 1.8;
+}
+
+footer h2 {
+    color: var(--rosa);
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="img/logo.png" class="logo" alt="Copo Nieve">
+    <p>❄ HELADERÍA ❄</p>
+</header>
+
+<nav>
+    <a href="#sabores">Sabores</a>
+    <a href="#tamanos">Tamaños</a>
+    <a href="#bases">Bases</a>
+    <a href="#toppings">Toppings</a>
+    <a href="#pedido">Mi pedido</a>
+</nav>
+
+<section class="hero">
+    <h1>¡Crea tu helado favorito! 🍦</h1>
+    <p>Elige, combina y disfruta de tu propia creación.</p>
+</section>
+
+<main class="container">
+
+    <!-- SABORES -->
+
+    <section id="sabores">
+        <h2 class="section-title">🍨 Nuestros sabores</h2>
+        <p class="description">Selecciona un sabor para comenzar.</p>
+
+        <div class="grid" id="flavors">
+
+            <div class="card" data-flavor="Beso de Ángel">
+                <div class="emoji">💋</div>
+                <h3>Beso de Ángel</h3>
+                <p>Suave y celestial.</p>
+            </div>
+
+            <div class="card" data-flavor="Suspiro de Luna">
+                <div class="emoji">🌙</div>
+                <h3>Suspiro de Luna</h3>
+                <p>Dulce y misterioso.</p>
+            </div>
+
+            <div class="card" data-flavor="Lágrimas de Cristal">
+                <div class="emoji">💎</div>
+                <h3>Lágrimas de Cristal</h3>
+                <p>Refrescante y especial.</p>
+            </div>
+
+            <div class="card" data-flavor="Dulce Pecado">
+                <div class="emoji">😈</div>
+                <h3>Dulce Pecado</h3>
+                <p>Cremoso e irresistible.</p>
+            </div>
+
+            <div class="card" data-flavor="Delirio de Fresa">
+                <div class="emoji">🍓</div>
+                <h3>Delirio de Fresa</h3>
+                <p>Un toque frutal.</p>
+            </div>
+
+            <div class="card" data-flavor="Espejismo de Mora">
+                <div class="emoji">🫐</div>
+                <h3>Espejismo de Mora</h3>
+                <p>Fresco y delicioso.</p>
+            </div>
+
+            <div class="card" data-flavor="Beso de Bruja">
+                <div class="emoji">🧙‍♀️</div>
+                <h3>Beso de Bruja</h3>
+                <p>Una mezcla encantadora.</p>
+            </div>
+
+            <div class="card" data-flavor="Ángel Caído">
+                <div class="emoji">🖤</div>
+                <h3>Ángel Caído</h3>
+                <p>Intenso y especial.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TAMAÑOS -->
+
+    <section class="section sizes" id="tamanos">
+        <h2 class="section-title">✨ Tamaños</h2>
+        <p class="description">Elige cuánto quieres disfrutar.</p>
+
+        <div class="grid" id="sizes">
+
+            <div class="card" data-name="Mini" data-price="30">
+                <div class="emoji">🍨</div>
+                <h3>Mini</h3>
+                <p>Una porción pequeña</p>
+                <p class="price">$30.00</p>
+            </div>
+
+            <div class="card" data-name="Pequeño" data-price="40">
+                <div class="emoji">🍦</div>
+                <h3>Pequeño</h3>
+                <p>Una bola</p>
+                <p class="price">$40.00</p>
+            </div>
+
+            <div class="card" data-name="Mediano" data-price="55">
+                <div class="emoji">🍧</div>
+                <h3>Mediano</h3>
+                <p>Dos bolas</p>
+                <p class="price">$55.00</p>
+            </div>
+
+            <div class="card" data-name="Grande" data-price="70">
+                <div class="emoji">🍨</div>
+                <h3>Grande</h3>
+                <p>Tres bolas</p>
+                <p class="price">$70.00</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BASES -->
+
+    <section class="section bases" id="bases">
+        <h2 class="section-title">🍦 Tipos de base</h2>
+        <p class="description">¿Dónde quieres tu helado?</p>
+
+        <div class="grid" id="basesGrid">
+
+            <div class="card" data-base="Cono clásico">
+                <div class="emoji">🍦</div>
+                <h3>Cono clásico</h3>
+                <p>Sin costo adicional</p>
+            </div>
+
+            <div class="card" data-base="Cono waffle">
+                <div class="emoji">🧇</div>
+                <h3>Cono waffle</h3>
+                <p>Sin costo adicional</p>
+            </div>
+
+            <div class="card" data-base="Vaso">
+                <div class="emoji">🥤</div>
+                <h3>Vaso</h3>
+                <p>Sin costo adicional</p>
+            </div>
+
+            <div class="card" data-base="Cono de galleta">
+                <div class="emoji">🍪</div>
+                <h3>Cono de galleta</h3>
+                <p>Sin costo adicional</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TOPPINGS -->
+
+    <section class="section toppings" id="toppings">
+        <h2 class="section-title">🍬 Toppings</h2>
+        <p class="description">¡Agrega tus extras favoritos!</p>
+
+        <div class="grid" id="toppingsGrid">
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Chispas de chocolate" data-price="10">
+                🍫 Chispas de chocolate
+                <strong>$10</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Chispas de colores" data-price="10">
+                🌈 Chispas de colores
+                <strong>$10</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Fresa natural" data-price="15">
+                🍓 Fresa natural
+                <strong>$15</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Galleta triturada" data-price="12">
+                🍪 Galleta triturada
+                <strong>$12</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Salsa de caramelo" data-price="10">
+                🍯 Salsa de caramelo
+                <strong>$10</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Salsa de chocolate" data-price="10">
+                🍫 Salsa de chocolate
+                <strong>$10</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Almendras" data-price="12">
+                🥜 Almendras
+                <strong>$12</strong>
+            </label>
+
+            <label class="topping-card">
+                <input type="checkbox" data-name="Cerezas" data-price="12">
+                🍒 Cerezas
+                <strong>$12</strong>
+            </label>
+
+        </div>
+    </section>
+
+    <!-- RESUMEN -->
+
+    <section class="preview">
+        <h2 class="section-title">♡ Tu helado ♡</h2>
+
+        <p id="flavorPreview">Sabor: Pendiente</p>
+        <p id="sizePreview">Tamaño: Pendiente</p>
+        <p id="basePreview">Base: Pendiente</p>
+        <p id="toppingsPreview">Toppings: Ninguno</p>
+
+        <div class="total-preview">
+            $<span id="previewPrice">0.00</span>
+        </div>
+
+        <button class="add-button" id="addButton">
+            Agregar al pedido 🍦
+        </button>
+    </section>
+
+    <!-- CARRITO -->
+
+    <section class="cart" id="pedido">
+        <h2>🛒 Mi pedido</h2>
+
+        <div id="cartItems">
+            <p style="text-align:center">
+                Todavía no tienes productos agregados.
+            </p>
+        </div>
+
+        <div class="cart-total">
+            Total: $<span id="cartTotal">0.00</span>
+        </div>
+
+        <button class="clear-button" id="clearButton">
+            Vaciar carrito
+        </button>
+    </section>
+
+    <a href="helados.html" class="back-button">
+        ← Regresar a Copo Nieve
+    </a>
+
+</main>
+
+<footer>
+    <h2>❄ COPO NIEVE ❄</h2>
+    <p>La felicidad también se sirve fría.</p>
+    <p>© 2026 Copo Nieve | Heladería</p>
+</footer>
+
+<script>
+
+// ===================================
+// VARIABLES
+// ===================================
+
+let currentFlavor = "";
+let currentSize = "";
+let currentBase = "";
+let currentSizePrice = 0;
+
+let cart = [];
+
+// ===================================
+// SELECCIONAR SABOR
+// ===================================
+
+document.querySelectorAll("#flavors .card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        currentFlavor = card.dataset.flavor;
+
+        document.querySelectorAll("#flavors .card")
+            .forEach(item => item.classList.remove("selected"));
+
+        card.classList.add("selected");
+
+        updatePreview();
+    });
+
+});
+
+// ===================================
+// SELECCIONAR TAMAÑO
+// ===================================
+
+document.querySelectorAll("#sizes .card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        currentSize = card.dataset.name;
+        currentSizePrice = Number(card.dataset.price);
+
+        document.querySelectorAll("#sizes .card")
+            .forEach(item => item.classList.remove("selected"));
+
+        card.classList.add("selected");
+
+        updatePreview();
+    });
+
+});
+
+// ===================================
+// SELECCIONAR BASE
+// ===================================
+
+document.querySelectorAll("#basesGrid .card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        currentBase = card.dataset.base;
+
+        document.querySelectorAll("#basesGrid .card")
+            .forEach(item => item.classList.remove("selected"));
+
+        card.classList.add("selected");
+
+        updatePreview();
+    });
+
+});
+
+// ===================================
+// OBTENER TOPPINGS
+// ===================================
+
+function getToppings() {
+
+    let selected = [];
+
+    document.querySelectorAll(
+        "#toppingsGrid input:checked"
+    ).forEach(input => {
+
+        selected.push({
+            name: input.dataset.name,
+            price: Number(input.dataset.price)
+        });
+
+    });
+
+    return selected;
+}
+
+// ===================================
+// CALCULAR PRECIO
+// ===================================
+
+function calculatePrice() {
+
+    let total = currentSizePrice;
+
+    getToppings().forEach(topping => {
+        total += topping.price;
+    });
+
+    return total;
+}
+
+// ===================================
+// ACTUALIZAR VISTA PREVIA
+// ===================================
+
+function updatePreview() {
+
+    let toppings = getToppings();
+
+    document.getElementById("flavorPreview").textContent =
+        "Sabor: " + (currentFlavor || "Pendiente");
+
+    document.getElementById("sizePreview").textContent =
+        "Tamaño: " + (currentSize || "Pendiente");
+
+    document.getElementById("basePreview").textContent =
+        "Base: " + (currentBase || "Pendiente");
+
+    document.getElementById("toppingsPreview").textContent =
+        "Toppings: " +
+        (toppings.length
+            ? toppings.map(t => t.name).join(", ")
+            : "Ninguno");
+
+    document.getElementById("previewPrice").textContent =
+        calculatePrice().toFixed(2);
+}
+
+// ===================================
+// ACTUALIZAR AL MARCAR TOPPINGS
+// ===================================
+
+document.querySelectorAll(
+    "#toppingsGrid input"
+).forEach(input => {
+
+    input.addEventListener("change", updatePreview);
+
+});
+
+// ===================================
+// AGREGAR AL PEDIDO
+// ===================================
+
+document.getElementById("addButton").addEventListener("click", () => {
+
+    if (!currentFlavor || !currentSize || !currentBase) {
+
+        alert("Selecciona un sabor, tamaño y base antes de agregar.");
+
+        return;
+    }
+
+    let product = {
+        flavor: currentFlavor,
+        size: currentSize,
+        base: currentBase,
+        toppings: getToppings(),
+        price: calculatePrice()
+    };
+
+    cart.push(product);
+
+    updateCart();
+
+    alert("¡Gracias por tu pedido! 🍦");
+
+    window.location.href = "salida.html";
+
+});
+
+// ===================================
+// REINICIAR SELECCIÓN
+// ===================================
+
+function resetSelection() {
+
+    currentFlavor = "";
+    currentSize = "";
+    currentBase = "";
+    currentSizePrice = 0;
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    document.querySelectorAll(
+        "#toppingsGrid input"
+    ).forEach(input => {
+        input.checked = false;
+    });
+
+    updatePreview();
+}
+
+// ===================================
+// ACTUALIZAR CARRITO
+// ===================================
+
+function updateCart() {
+
+    let container = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <p style="text-align:center">
+                Todavía no tienes productos agregados.
+            </p>
+        `;
+
+    } else {
+
+        container.innerHTML = "";
+
+        cart.forEach((product, index) => {
+
+            let item = document.createElement("div");
+            item.className = "cart-item";
+
+            let description = document.createElement("div");
+
+            let title = document.createElement("strong");
+            title.textContent = "🍦 " + product.flavor;
+
+            let details = document.createElement("small");
+
+            details.textContent =
+                "Tamaño: " + product.size +
+                " | Base: " + product.base +
+                " | Toppings: " +
+                (product.toppings.length
+                    ? product.toppings.map(t => t.name).join(", ")
+                    : "Ninguno");
+
+            description.append(title, details);
+
+            let actions = document.createElement("div");
+
+            let price = document.createElement("strong");
+            price.textContent = "$" + product.price.toFixed(2);
+
+            let remove = document.createElement("button");
+            remove.className = "remove-button";
+            remove.textContent = "Eliminar";
+
+            remove.addEventListener("click", () => {
+                removeProduct(index);
+            });
+
+            actions.append(price, document.createElement("br"), remove);
+
+            item.append(description, actions);
+
+            container.appendChild(item);
+
+        });
+
+    }
+
+    let total = cart.reduce((sum, product) => {
+        return sum + product.price;
+    }, 0);
+
+    document.getElementById("cartTotal").textContent =
+        total.toFixed(2);
+}
+
+// ===================================
+// ELIMINAR PRODUCTO INDIVIDUAL
+// ===================================
+
+function removeProduct(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+// ===================================
+// VACIAR CARRITO
+// ===================================
+
+document.getElementById("clearButton").addEventListener("click", () => {
+
+    // BORRAR TODOS LOS PRODUCTOS
+    cart = [];
+
+    // ACTUALIZAR EL CARRITO Y EL TOTAL
+    updateCart();
+
+    // LIMPIAR LAS SELECCIONES
+    resetSelection();
+
+});
+
+// ===================================
+// INICIAR SISTEMA
+// ===================================
+
+updatePreview();
+updateCart();
+
+</script>
+
+</body>
+</html>
